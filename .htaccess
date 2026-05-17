@@ -1,0 +1,27 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Mencegah listing directory untuk keamanan
+    Options -Indexes
+
+    # Mengatur prioritas file index (jika user mengetikkan namadomain.com)
+    DirectoryIndex landing.html index.html index.php
+
+    # Menyembunyikan ekstensi .html (misal: /landing akan diarahkan ke /landing.html)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.html -f
+    RewriteRule ^(.*)$ $1.html [L]
+
+    # Menyembunyikan ekstensi .php
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^(.*)$ $1.php [L]
+</IfModule>
+
+# Pastikan CORS untuk file assets (fonts, css, js, gambar) diizinkan (opsional)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(ttf|ttc|otf|eot|woff|woff2|font.css|css|js|png|jpg|jpeg|gif)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>
