@@ -1,4 +1,13 @@
-<?php require_once 'db.php'; ?>
+<?php 
+session_start();
+require_once 'db.php'; 
+
+// Protect page
+if (!isset($_SESSION['user_role'])) {
+    header("Location: landing.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,7 +24,7 @@
 <body class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen p-8">
     <div class="max-w-6xl mx-auto">
         <div class="flex items-center gap-4 mb-8">
-            <a href="index.html" class="p-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition">
+            <a href="index.php" class="p-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition">
                 <i class="ph ph-arrow-left text-2xl"></i>
             </a>
             <h1 class="text-3xl font-bold">Riwayat Pesanan</h1>

@@ -42,9 +42,9 @@ function toggleDarkMode() {
 
 function logout() {
     if (confirm('Apakah Anda yakin ingin keluar dari dashboard?')) {
-        // Hapus session/auth jika ada (opsional)
-        // localStorage.removeItem('isLoggedIn'); 
-        window.location.href = 'landing.html';
+        localStorage.removeItem('userRole');
+        localStorage.removeItem('userName');
+        window.location.href = 'logout.php';
     }
 }
 

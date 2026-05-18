@@ -423,34 +423,57 @@
 
         function handleLogin(e) {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const email = document.getElementById('loginEmail').value.trim();
             const pass = document.getElementById('loginPassword').value.trim();
-            const storedPassword = localStorage.getItem('adminPassword') || '654321';
-            const storedName = localStorage.getItem('userName') || 'Admin Utama';
 
-            const isValidAdminEmail = email === 'admin1@laundry.id' || 
-                                     email === 'admin1@luvlaundry.com' || 
-                                     email === 'admin@luvlaundry.com' || 
-                                     email === 'admin';
+            const formData = new URLSearchParams();
+            formData.append('email', email);
+            formData.append('password', pass);
 
-            if (isValidAdminEmail && pass === storedPassword) {
-                localStorage.setItem('userRole', 'admin');
-                localStorage.setItem('userName', storedName);
-                window.location.href = 'index.html#dashboard';
-            } else {
-                alert('Akses Ditolak: Kredensial tidak valid!');
-            }
+            fetch('login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Set credentials in localStorage for frontend theme/ui consistency
+                    localStorage.setItem('userRole', data.role);
+                    localStorage.setItem('userName', data.name);
+                    
+                    window.location.href = 'index.php#dashboard';
+                } else {
+                    alert(data.msg);
+                }
+            })
+            .catch(err => {
+                console.error('Error during login:', err);
+                alert('Terjadi kesalahan pada server saat login!');
+            });
             return false;
         }
 
         // Login sebagai customer melalui tombol "Pesan Sekarang"
         function loginAsCustomer(hash) {
-            // Set role sebagai 'customer'
-            localStorage.setItem('userRole', 'customer');
-            localStorage.setItem('userName', 'Pelanggan Setia');
-            
-            // Redirect ke halaman index (aplikasi)
-            window.location.href = 'index.html' + (hash ? '#' + hash : '');
+            const formData = new URLSearchParams();
+            formData.append('customer_login', 'true');
+
+            fetch('login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    localStorage.setItem('userRole', 'customer');
+                    localStorage.setItem('userName', 'Pelanggan Setia');
+                    
+                    window.location.href = 'index.php' + (hash ? '#' + hash : '');
+                }
+            })
+            .catch(err => console.error('Error customer login:', err));
         }
     </script>
 </body>
